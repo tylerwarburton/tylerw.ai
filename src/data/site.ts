@@ -18,14 +18,15 @@ export const site = {
   cta: { label: 'Book a call', href: '#book' },
 
   // — AI token usage (lifetime, approximate) —————————————————
-  //   value is raw tokens, shown as "at least" (e.g. 400B+).
+  //   value is raw tokens, shown as "at least" (e.g. 850B+).
+  //   Split is Anthropic 60%, OpenAI 25%, Google 10%, xAI 5%.
   tokens: {
-    asOf: 'Sep 2026',
+    asOf: 'Dec 2026',
     sources: [
-      { key: 'claude', label: 'Claude', value: 400e9, color: '#d97757' },
-      { key: 'openai', label: 'OpenAI', value: 200e9, color: '#5b8def' },
-      { key: 'openrouter', label: 'OpenRouter', value: 750e6, color: '#a78bfa' },
-      { key: 'local', label: 'Local models', value: 300e6, color: '#4ade80' },
+      { key: 'anthropic', label: 'Anthropic', sublabel: 'Claude', value: 510e9, color: '#d97757' },
+      { key: 'openai', label: 'OpenAI', sublabel: 'GPT', value: 212.5e9, color: '#5b8def' },
+      { key: 'google', label: 'Google', sublabel: 'Gemini', value: 85e9, color: '#34d399' },
+      { key: 'xai', label: 'xAI', sublabel: 'Grok', value: 42.5e9, color: '#a78bfa' },
     ],
   },
 
@@ -140,7 +141,7 @@ export type Site = typeof site;
 /** 1_234_000_000 -> "1.2B" */
 export function compact(n: number): string {
   if (n >= 1e12) return `${+(n / 1e12).toFixed(1)}T`;
-  if (n >= 1e11) return `${Math.floor(n / 1e9)}B`;
+  // Keep a decimal when needed (e.g. 212.5B); drop trailing .0 for whole billions.
   if (n >= 1e9) return `${+(n / 1e9).toFixed(1)}B`;
   if (n >= 1e6) return `${+(n / 1e6).toFixed(0)}M`;
   if (n >= 1e3) return `${+(n / 1e3).toFixed(1)}K`;

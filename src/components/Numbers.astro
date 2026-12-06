@@ -26,15 +26,15 @@ const tiles = [
         <span class="count mono" data-to={totalTokens} data-format="tokens">{compact(totalTokens)}</span><span class="plus mono">+</span>
         <span class="t-unit">tokens</span>
       </p>
-      <p class="t-sub">Across Claude, OpenAI, OpenRouter, and local models. This is how I work: AI in every loop.</p>
+      <p class="t-sub">Across Anthropic, OpenAI, Google, and xAI. This is how I work: AI in every loop.</p>
 
-      <div class="bar" role="img" aria-label={sources.map((s) => `${s.label} over ${compact(s.value)}`).join(', ')}>
+      <div class="bar" role="img" aria-label={sources.map((s) => `${s.label}${s.sublabel ? ` (${s.sublabel})` : ''} over ${compact(s.value)}`).join(', ')}>
         {
           sources.map((s) => (
             <span
               class="seg"
               style={`--w:${Math.max((s.value / totalTokens) * 100, 0.8)}%;--c:${s.color}`}
-              title={`${s.label}: ${compact(s.value)}+`}
+              title={`${s.label}${s.sublabel ? ` (${s.sublabel})` : ''}: ${compact(s.value)}+`}
             />
           ))
         }
@@ -44,7 +44,10 @@ const tiles = [
           sources.map((s) => (
             <li>
               <span class="sw" style={`--c:${s.color}`} />
-              <span class="lg-label">{s.label}</span>
+              <span class="lg-name">
+                <span class="lg-label">{s.label}</span>
+                {s.sublabel && <span class="lg-sub">{s.sublabel}</span>}
+              </span>
               <span class="lg-val mono">{compact(s.value)}+</span>
             </li>
           ))
@@ -188,8 +191,18 @@ const tiles = [
     background: var(--c);
     flex: none;
   }
+  .lg-name {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    line-height: 1.2;
+  }
   .lg-label {
     color: var(--ag-text-2);
+  }
+  .lg-sub {
+    font-size: var(--ag-fs-mini);
+    color: var(--ag-muted);
   }
   .lg-val {
     margin-left: auto;

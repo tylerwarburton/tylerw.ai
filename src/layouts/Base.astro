@@ -14,7 +14,9 @@ const {
   noindex = false,
 } = Astro.props;
 
-const canonical = new URL(Astro.url.pathname, Astro.site ?? `https://${site.domain}`);
+// Always canonicalize to tylerw.ai so a tylerw.si mirror of the same build
+// does not split search results or Open Graph URLs.
+const canonical = new URL(Astro.url.pathname, 'https://tylerw.ai');
 ---
 
 <!doctype html>

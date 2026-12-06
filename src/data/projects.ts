@@ -72,7 +72,7 @@ export const projects: Project[] = [
     role: 'CTO (Fractional) & lead engineer',
     involvement:
       'Built the product from the first commit: the app, the server, billing, and the research worker fleet that powers every campaign.',
-    stack: ['TypeScript', 'Electron', 'Node', 'Postgres', 'Docker'],
+    stack: ['TypeScript', 'Electron', 'Node', 'Postgres', 'Docker', 'Grok'],
     years: '2026 to now',
     status: 'Live',
     company: 'AutoGrow',
@@ -93,7 +93,7 @@ export const projects: Project[] = [
     role: 'Sole author',
     involvement:
       'Designed the squad pipeline, the wire protocol with AutoGrow, the MCP tool hub, and the fleet admin dashboard.',
-    stack: ['Node', 'MCP', 'Claude', 'Ollama / Qwen', 'Docker'],
+    stack: ['Node', 'MCP', 'Claude', 'Grok', 'Ollama / Qwen', 'Docker'],
     years: '2026 to now',
     status: 'Active',
     company: 'CipherPlay',
@@ -126,7 +126,7 @@ export const projects: Project[] = [
     role: 'Founder & lead engineer',
     involvement:
       'Built the colony model, the voice console, and the guided check-in walk where the AI only asks about what you have not already said.',
-    stack: ['Next.js', 'TypeScript', 'Postgres', 'Claude'],
+    stack: ['Next.js', 'TypeScript', 'Postgres', 'Claude', 'Grok'],
     years: '2026 to now',
     status: 'Live',
     company: 'CipherPlay',
@@ -159,7 +159,7 @@ export const projects: Project[] = [
       'A plugin and cross-language SDK that gives AI agents an animated sprite avatar with streaming text-to-speech and speech-to-text. It also ships an MCP App server, so Claude, ChatGPT, or VS Code can show the avatar.',
     role: 'Author',
     involvement: 'Designed and built the plugin, the TypeScript, Kotlin, and Swift SDKs, and the MCP server.',
-    stack: ['TypeScript', 'Kotlin', 'Swift', 'MCP'],
+    stack: ['TypeScript', 'Kotlin', 'Swift', 'MCP', 'Grok'],
     years: '2026',
     status: 'Shipped',
     links: [
